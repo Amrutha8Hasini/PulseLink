@@ -3,8 +3,7 @@
 PulseLink is a full-stack Java web application that helps people in Mysuru find
 available blood donors. It grew out of our team's console program
 `BloodDonorFinder.java` (Java Experiential Learning, NIE Mysore, team of six)
-and the `PulseLink.html` design prototype, both kept unchanged in
-[`reference/`](reference/).
+and an earlier `PulseLink.html` design prototype.
 
 | Layer | Technology |
 |---|---|
@@ -177,10 +176,10 @@ src/main/java/com/pulselink/
   security/     SecurityConfig (website), ApiSecurityConfig (REST), CurrentUser
   config/       DataSeeder (admin account + demo donors)
   views/        MainLayout and the seven Vaadin pages
-src/main/frontend/themes/pulselink/   CSS theme (palette from PulseLink.html)
+src/main/frontend/themes/pulselink/   CSS theme (PulseLink colour palette)
 src/test/java/                        JUnit tests for validation and service logic
 scripts/api-test.sh                   REST API smoke test
-reference/                            original BloodDonorFinder.java and PulseLink.html
+docs/                                 Postman collection for the REST API
 ```
 
 ## Tests
@@ -189,6 +188,23 @@ reference/                            original BloodDonorFinder.java and PulseLi
 mvn test                 # unit tests (no database needed)
 ./scripts/api-test.sh    # end-to-end API checks against a running app
 ```
+
+No Maven installed? Run the unit tests in Docker instead:
+
+```bash
+docker run --rm -v "$PWD":/src -w /src maven:3.9-eclipse-temurin-21 mvn -B test
+```
+
+Latest results (Docker Desktop on macOS, 13 Dec 2026):
+
+| Check | Result |
+|---|---|
+| Unit tests (`DonorValidatorTest`, `DonorServiceTest`) | 17 run, 0 failures |
+| API test script (30 checks: search, validation, duplicates, login, permissions, privacy) | 30 passed, 0 failed |
+| Browser check of every page (desktop and 390 px mobile) | All pages load and are styled; admin and donor logins work |
+
+If a page ever looks unstyled after a rebuild, hard-refresh the browser
+(Cmd+Shift+R on macOS, Ctrl+Shift+R on Windows) to drop the cached copy.
 
 ## Disclaimer
 

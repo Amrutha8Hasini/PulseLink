@@ -6,7 +6,6 @@ node_modules/
 *.iml
 .env
 .DS_Store
-reference/
 docs/
 src/main/frontend/generated/
 src/main/bundles/
