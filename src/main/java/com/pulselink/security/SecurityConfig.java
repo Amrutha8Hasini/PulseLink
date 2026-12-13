@@ -26,7 +26,9 @@ public class SecurityConfig extends VaadinWebSecurity {
                 .requestMatchers(
                         new AntPathRequestMatcher("/images/**"),
                         new AntPathRequestMatcher("/icons/**"),
-                        new AntPathRequestMatcher("/actuator/health")
+                        new AntPathRequestMatcher("/actuator/health"),
+                        // Spring's error page must not redirect to the login view
+                        new AntPathRequestMatcher("/error")
                 ).permitAll());
 
         super.configure(http);
