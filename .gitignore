@@ -1,0 +1,26 @@
+# Build output
+target/
+
+# Vaadin generated files
+node_modules/
+src/main/frontend/generated/
+src/main/bundles/
+vite.generated.ts
+vite.config.ts
+types.d.ts
+tsconfig.json
+package.json
+package-lock.json
+pnpm-lock.yaml
+pnpmfile.js
+.pnpmfile.cjs
+src/main/frontend/index.html
+
+# Local secrets
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

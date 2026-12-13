@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "PulseLink API",
+    "description": "PulseLink REST API. Set the collection variables (baseUrl, adminUser, adminPass, donorUser, donorPass) before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "adminUser", "value": "admin" },
+    { "key": "adminPass", "value": "PulseLink@Admin1" },
+    { "key": "donorUser", "value": "aarav" },
+    { "key": "donorPass", "value": "Donor@12345" }
+  ],
+  "item": [
+    {
+      "name": "Search by blood group and location (public)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/donors/search?bloodGroup=O%2B&location=Gokulam"
+      }
+    },
+    {
+      "name": "Search by blood group only (public)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/donors/search?bloodGroup=A%2B"
+      }
+    },
+    {
+      "name": "Register donor (public, consent required)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 9001,\n  \"name\": \"Postman Donor\",\n  \"age\": 28,\n  \"bloodGroup\": \"B-\",\n  \"location\": \"Testpura\",\n  \"phone\": \"9999990001\",\n  \"available\": true,\n  \"consentToContact\": true,\n  \"username\": \"postman\",\n  \"password\": \"Postman@123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/donors"
+      }
+    },
+    {
+      "name": "List all donors (admin)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{adminPass}}" } ] },
+        "url": "{{baseUrl}}/api/donors?q=&bloodGroup=&available="
+      }
+    },
+    {
+      "name": "Get donor by ID (admin or owner)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{donorUser}}" },
+          { "key": "password", "value": "{{donorPass}}" } ] },
+        "url": "{{baseUrl}}/api/donors/101"
+      }
+    },
+    {
+      "name": "Update donor details (admin or owner)",
+      "request": {
+        "method": "PUT",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{adminPass}}" } ] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Donor Edited\",\n  \"age\": 29,\n  \"bloodGroup\": \"B-\",\n  \"location\": \"Testpura\",\n  \"phone\": \"9999990001\"\n}"
+        },
+        "url": "{{baseUrl}}/api/donors/9001"
+      }
+    },
+    {
+      "name": "Update availability (admin or owner)",
+      "request": {
+        "method": "PATCH",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{adminPass}}" } ] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"available\": false }" },
+        "url": "{{baseUrl}}/api/donors/9001/availability"
+      }
+    },
+    {
+      "name": "Delete donor (admin)",
+      "request": {
+        "method": "DELETE",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{adminPass}}" } ] },
+        "url": "{{baseUrl}}/api/donors/9001"
+      }
+    }
+  ]
+}

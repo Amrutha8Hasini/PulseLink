@@ -1,0 +1,42 @@
+# PulseLink: Spring Boot + Vaadin app and MongoDB.
+# Start:  docker compose up --build      ->  http://localhost:8080
+# Stop:   docker compose down            (data is kept in the mongo-data volume)
+# Reset:  docker compose down -v         (deletes all data)
+#
+# Credentials below are DEMO defaults for local testing only.
+# Override them by copying .env.example to .env and editing it.
+
+services:
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    # Only reachable from this computer (e.g. with MongoDB Compass).
+    ports:
+      - "127.0.0.1:27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  app:
+    build: .
+    image: pulselink-app:latest
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/pulselink
+      PULSELINK_ADMIN_USERNAME: ${PULSELINK_ADMIN_USERNAME:-admin}
+      PULSELINK_ADMIN_PASSWORD: ${PULSELINK_ADMIN_PASSWORD:-PulseLink@Admin1}
+      PULSELINK_DEMO_DATA: ${PULSELINK_DEMO_DATA:-true}
+      PULSELINK_DEMO_DONOR_PASSWORD: ${PULSELINK_DEMO_DONOR_PASSWORD:-Donor@12345}
+
+volumes:
+  mongo-data:

@@ -1,0 +1,13 @@
+target/
+node_modules/
+.git/
+.idea/
+.vscode/
+*.iml
+.env
+.DS_Store
+reference/
+docs/
+src/main/frontend/generated/
+src/main/bundles/
+vite.generated.ts
