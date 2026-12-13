@@ -17,9 +17,8 @@ and the `PulseLink.html` design prototype, both kept unchanged in
 ## Run it (Docker Desktop on macOS or Windows)
 
 ```bash
-git clone https://github.com/Amrutha8Hasini/JAVA2_EL.git
-cd JAVA2_EL
-git checkout pulselink-fullstack
+git clone https://github.com/Amrutha8Hasini/PulseLink.git
+cd PulseLink
 docker compose up --build
 ```
 

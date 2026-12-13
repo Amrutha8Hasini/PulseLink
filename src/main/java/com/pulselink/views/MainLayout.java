@@ -151,7 +151,7 @@ public class MainLayout extends Div implements RouterLayout, AfterNavigationObse
         // Public REST search example (full API is documented in the README).
         Anchor api = new Anchor("api/donors/search?bloodGroup=O%2B", "REST API (sample search)");
         api.setRouterIgnore(true);
-        Anchor github = new Anchor("https://github.com/Amrutha8Hasini/JAVA2_EL", "Source on GitHub");
+        Anchor github = new Anchor("https://github.com/Amrutha8Hasini/PulseLink", "Source on GitHub");
         github.setTarget("_blank");
         Div col3 = new Div(new Span("Developers"), api, github);
         col3.addClassNames("footer-col", "footer-links");

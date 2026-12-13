@@ -10,9 +10,9 @@ original brief from the team is reproduced verbatim at the bottom
 |---|---|
 | Project | PulseLink — Blood Donor Finder and Management System |
 | Course | Java Experiential Learning (3rd semester CSE, NIE Mysore), team of 6 |
-| GitHub repo | https://github.com/Amrutha8Hasini/JAVA2_EL (do **not** touch JAVA_EL) |
-| Working branch | `pulselink-fullstack` (never force-push; ask before pushing) |
-| Local clone on the team's Mac | `/Users/ashrith/Developer/GitHub/Amrutha8Hasini/JAVA2_EL` |
+| GitHub repo | https://github.com/Amrutha8Hasini/PulseLink (renamed from JAVA2_EL on 2026-12-13; do **not** touch JAVA_EL) |
+| Working branch | `main` (never force-push; ask before pushing) |
+| Local clone on the team's Mac | `~/Developer/GitHub/Amrutha8Hasini/PulseLink` |
 | Reference files (kept unmodified in `reference/`) | `BloodDonorFinder (1).java` (console program, six members), `PulseLink.html` (design reference) |
 
 ### Technology stack
@@ -99,6 +99,8 @@ and the exact next step.
 ---
 
 ## Original brief
+
+_Kept word for word. It still uses the old repository name JAVA2_EL, which is now PulseLink._
 
 ### PulseLink — Complete Java Full-Stack Application
 

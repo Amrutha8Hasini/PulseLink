@@ -1,6 +1,6 @@
 # PulseLink — Progress Log
 
-_Last updated: 2026-12-13, session 1_
+_Last updated: 2026-12-13, session 3_
 
 ## Current status (read this first)
 
@@ -8,20 +8,18 @@ _Last updated: 2026-12-13, session 1_
 |---|---|
 | Source code (backend, REST API, security, Vaadin views, CSS theme) | **Written, complete first version** |
 | Docker files, README, API test script, Postman collection, unit tests | **Written** |
-| Java syntax check (all 36 `.java` files parsed with `java-parser`) | **Passed** |
-| `mvn compile` / `mvn test` | **NOT RUN** — build sandbox cannot reach Maven Central |
-| `docker compose up --build` | **NOT RUN** — build sandbox cannot reach Docker Hub |
-| Browser / API end-to-end tests | **NOT RUN** (depends on the two above) |
-
-Everything below "Not run" is untested. Treat the code as an unbuilt first
-version until the verification steps at the bottom have been run.
+| `mvn test` (17 JUnit tests) | **Passed** — `Tests run: 17, Failures: 0, Errors: 0`, BUILD SUCCESS (run on the team Mac in `maven:3.9-eclipse-temurin-21`) |
+| `docker compose up --build` | **Works** on Docker Desktop for macOS (Apple silicon); Vaadin runs in production mode |
+| `scripts/api-test.sh` (30 checks) | **Passed** — `Passed: 30 Failed: 0` at commit 350cc60 |
+| Browser check (Playwright + Chrome) | **Passed** — all pages styled, admin and donor logins work, mobile layout at 390 px |
+| Project report | Final PDFs made (kept outside the repo, in `~/Downloads/Amrutha/outputs/report/`) |
 
 ## Git
 
-* Repo: https://github.com/Amrutha8Hasini/JAVA2_EL (was empty: no commits on any branch)
-* Local clone on the team Mac: `/Users/ashrith/Developer/GitHub/Amrutha8Hasini/JAVA2_EL`
-* Branch: `pulselink-fullstack` (created from an empty history)
-* Nothing has been pushed. Push only after the team approves.
+* Repo: https://github.com/Amrutha8Hasini/PulseLink (renamed from JAVA2_EL on 2026-12-13)
+* Branch: `main`
+* Latest commits: `350cc60` (API 401 fix), `f29e36b` (first full version)
+* Never force-push. Ask the team before pushing.
 
 ## Completed
 
@@ -86,21 +84,26 @@ version until the verification steps at the bottom have been run.
 * `docker pull mongo:7.0` → **403 blocked** (Docker Hub not allowed).
 * `node check.js $(find src -name '*.java')` with npm `java-parser@2` → `checked 36 bad 0`.
 
+## Session 2–3 changes
+
+* **API wrong password returned 302 instead of 401.** Cause: the default HTTP Basic
+  entry point calls `sendError(401)`, Tomcat forwards to `/error`, which is covered by
+  the website chain and redirected to `/login`. Fix: one JSON entry point for the API
+  chain (missing and wrong credentials) and `/error` permitted (commit 350cc60).
+* **"Unstyled website" report.** Investigated: Vaadin uses the pre-compiled production
+  bundle and serves `VAADIN/themes/pulselink/styles.css` (200, all 193 rules applied in
+  a fresh Chrome). The unstyled page was a stale browser cache — hard refresh
+  (Cmd+Shift+R) fixes it. No code change needed.
+* Repository renamed to **PulseLink**; README, footer link and these docs updated.
+
 ## Known errors / risks
 
-* Not compiled. Possible API mismatches with Vaadin 24.8 were reviewed by hand
-  (e.g. `Anchor.setRouterIgnore`, `Select.setPrefixComponent`,
-  `VaadinIcon.DROP`, `ENVELOPE_OPEN_O`); the first `mvn compile` will confirm.
 * `AntPathRequestMatcher` is deprecated in Spring Security 6.5 (warning only).
 
 ## Next steps (exact)
 
-1. On a machine with internet (e.g. the team Mac):
-   `cd JAVA2_EL && git checkout pulselink-fullstack && mvn -q test`
-   Fix any compile errors, re-run until green.
-2. `docker compose up --build`, open http://localhost:8080, log in as
-   `admin / PulseLink@Admin1` and `aarav / Donor@12345`.
-3. `./scripts/api-test.sh` → expect `Failed: 0`.
-4. Persistence: `docker compose down && docker compose up` → changes still there.
-5. Check pages at desktop width and at 390 px (mobile menu, cards, table scroll).
-6. Record results here, commit, then ask the team before `git push -u origin pulselink-fullstack`.
+1. After pulling: `docker compose up --build`, then open http://localhost:8080
+   (hard refresh with Cmd+Shift+R if the page looks unstyled).
+2. Re-run `./scripts/api-test.sh` after any change → expect `Failed: 0`.
+3. Not yet checked: persistence across `docker compose down && docker compose up`
+   and the website forms clicked through by hand (register, edit, delete dialogs).
